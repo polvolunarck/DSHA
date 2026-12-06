@@ -6,6 +6,20 @@ const { spawn } = require('node:child_process');
 const TOKEN_FILE = '/root/.dsh/.bridge_token';
 const PORT_FILE = '/root/.dsh/.bridge_port';
 const MAX = 2 * 1024 * 1024;
+const TASK_SESSION = 'opencode-' + process.pid + '-' + Date.now();
+let taskTurn = String(Date.now() % 1000000000);
+let taskBegun = false;
+
+function taskParams(extra) {
+  return Object.assign({ taskSessionId: TASK_SESSION, turnId: taskTurn }, extra || {});
+}
+async function ensureTaskBegun() {
+  if (taskBegun) return;
+  const r = await bridgeRequest('/app/ui/task-begin', taskParams({ action: 'begin' }));
+  // If already begun/ok, mark begun; otherwise surface error on actual call.
+  if (r.ok || /OK|already|begun/i.test(r.text)) taskBegun = true;
+  return r;
+}
 
 function decimalPort(raw) {
   if (typeof raw !== 'string' || raw.length < 1 || raw.length > 5 || /[^0-9]/.test(raw)) return undefined;
@@ -82,6 +96,8 @@ function runShell(command, args, opts) {
 
 const TOOLS = [
   { name: 'dsha_device_status', description: 'Retorna status do dispositivo/bridge DSHA (use para verificar conectividade Android/ADB/bridge).', inputSchema: { type: 'object', properties: {}, additionalProperties: false } },
+  { name: 'dsha_android_task_begin', description: 'Inicia/binda tarefa de tela física no DSHA (necessário antes de screenshot/controle em alguns modos). Chamado automaticamente pelas tools de tela, mas pode ser chamado manualmente.', inputSchema: { type: 'object', properties: {}, additionalProperties: false } },
+  { name: 'dsha_android_task_end', description: 'Encerra a tarefa de tela física no DSHA.', inputSchema: { type: 'object', properties: {}, additionalProperties: false } },
   { name: 'dsha_adb_shell', description: 'Executa um comando no dispositivo Android via DSHA adb-shell (shell do dispositivo, não shell do container). Use para adb/logcat/pm/am/dumpsys/ls etc. Ex.: command="getprop ro.product.model" ou "ls /sdcard".', inputSchema: { type: 'object', properties: { command: { type: 'string', description: 'Comando a executar no dispositivo (shell do Android).' }, timeoutMs: { type: 'number', description: 'Timeout em ms (opcional).' } }, required: ['command'], additionalProperties: false } },
   { name: 'dsha_android_screenshot', description: 'Captura screenshot da tela física (display 0) via DSHA. Retorna imagem PNG + metadata. Requer permissão/capacidade de tela ativa no DSHA.', inputSchema: { type: 'object', properties: {}, additionalProperties: false } },
   { name: 'dsha_android_ui_dump', description: 'Lê a árvore/estado semântico da UI da tela física (display 0). Útil para ver elementos na tela.', inputSchema: { type: 'object', properties: {}, additionalProperties: false } },
@@ -110,6 +126,17 @@ async function callTool(name, args) {
         const r = await bridgeRequest('/app/device', {});
         return textResult(r.text, !r.ok);
       }
+      case 'dsha_android_task_begin': {
+        taskBegun = false;
+        const r = await bridgeRequest('/app/ui/task-begin', taskParams({ action: 'begin' }));
+        if (r.ok || /OK|begun/i.test(r.text)) taskBegun = true;
+        return textResult(r.text, !r.ok);
+      }
+      case 'dsha_android_task_end': {
+        const r = await bridgeRequest('/app/ui/task-end', taskParams({ action: 'finish' }));
+        taskBegun = false;
+        return textResult(r.text, !r.ok);
+      }
       case 'dsha_adb_shell': {
         const cmd = String(args.command || '');
         if (!cmd) return textResult('command é obrigatório', true);
@@ -118,7 +145,8 @@ async function callTool(name, args) {
         return textResult(text || ('[exit ' + r.code + ']'), r.code !== 0);
       }
       case 'dsha_android_screenshot': {
-        const r = await bridgeRequest('/app/ui/screenshot', { format: 'mcp' }, { limit: 24 * 1024 * 1024 });
+        await ensureTaskBegun();
+        const r = await bridgeRequest('/app/ui/screenshot', taskParams({ format: 'mcp' }), { limit: 24 * 1024 * 1024 });
         if (!r.ok) return textResult(r.text, true);
         let shot; try { shot = JSON.parse(r.text); } catch { return textResult(r.text, true); }
         if (shot && shot.kind === 'dsha-screenshot-v1' && typeof shot.data === 'string' && shot.mimeType === 'image/png') {
@@ -128,41 +156,48 @@ async function callTool(name, args) {
         return textResult(r.text, false);
       }
       case 'dsha_android_ui_dump': {
-        const r = await bridgeRequest('/app/ui/dump', {});
+        await ensureTaskBegun();
+        const r = await bridgeRequest('/app/ui/dump', taskParams({}));
         return textResult(r.text, !r.ok);
       }
       case 'dsha_android_tap': {
-        const params = { x: args.x, y: args.y };
+        await ensureTaskBegun();
+        const params = taskParams({ x: args.x, y: args.y });
         if (args.observationId) params.observationId = args.observationId;
         const r = await bridgeRequest('/app/ui/tap', params);
         return textResult(r.text, !r.ok);
       }
       case 'dsha_android_double_click': {
-        const params = { x: args.x, y: args.y, action: 'double_click' };
+        await ensureTaskBegun();
+        const params = taskParams({ x: args.x, y: args.y, action: 'double_click' });
         if (args.observationId) params.observationId = args.observationId;
         const r = await bridgeRequest('/app/ui/tap', params);
         return textResult(r.text, !r.ok);
       }
       case 'dsha_android_long_press': {
-        const params = { x: args.x, y: args.y, action: 'long_press' };
+        await ensureTaskBegun();
+        const params = taskParams({ x: args.x, y: args.y, action: 'long_press' });
         if (args.ms !== undefined) params.ms = args.ms;
         if (args.observationId) params.observationId = args.observationId;
         const r = await bridgeRequest('/app/ui/tap', params);
         return textResult(r.text, !r.ok);
       }
       case 'dsha_android_swipe': {
-        const p = { x1: args.x1, y1: args.y1, x2: args.x2, y2: args.y2 };
+        await ensureTaskBegun();
+        const p = taskParams({ x1: args.x1, y1: args.y1, x2: args.x2, y2: args.y2 });
         if (args.ms !== undefined) p.ms = args.ms;
         if (args.observationId) p.observationId = args.observationId;
         const r = await bridgeRequest('/app/ui/swipe', p);
         return textResult(r.text, !r.ok);
       }
       case 'dsha_android_type': {
-        const r = await bridgeRequest('/app/ui/input', { text: args.text || '' });
+        await ensureTaskBegun();
+        const r = await bridgeRequest('/app/ui/input', taskParams({ text: args.text || '' }));
         return textResult(r.text, !r.ok);
       }
       case 'dsha_android_key': {
-        const r = await bridgeRequest('/app/ui/key', { name: args.name });
+        await ensureTaskBegun();
+        const r = await bridgeRequest('/app/ui/key', taskParams({ name: args.name }));
         return textResult(r.text, !r.ok);
       }
       case 'dsha_android_apps': {
@@ -174,12 +209,14 @@ async function callTool(name, args) {
         return textResult(r.text, !r.ok);
       }
       case 'dsha_android_history': {
-        const p = {}; if (args.since !== undefined) p.since = args.since; if (args.limit !== undefined) p.limit = args.limit;
+        await ensureTaskBegun();
+        const p = taskParams({}); if (args.since !== undefined) p.since = args.since; if (args.limit !== undefined) p.limit = args.limit;
         const r = await bridgeRequest('/app/ui/history', p);
         return textResult(r.text, !r.ok);
       }
       case 'dsha_android_node_action': {
-        const r = await bridgeRequest('/app/ui/node', { treeId: args.treeId, nodeId: args.nodeId, action: args.action });
+        await ensureTaskBegun();
+        const r = await bridgeRequest('/app/ui/node', taskParams({ treeId: args.treeId, nodeId: args.nodeId, action: args.action }));
         return textResult(r.text, !r.ok);
       }
       case 'dsha_read_image': {
@@ -227,7 +264,7 @@ async function handle(msg) {
   try {
     let result;
     if (method === 'initialize') {
-      result = { protocolVersion: params?.protocolVersion || '2024-11-05', capabilities: { tools: { listChanged: false } }, serverInfo, instructions: 'DSHA Android bridge. Use dsha_device_status to check bridge. Use dsha_android_screenshot/dsha_android_ui_dump to see screen, dsha_android_tap/swipe/type/key to control, dsha_adb_shell for device shell commands (adb-shell semantics), dsha_android_apps/launch for apps. Coordinate taps require a fresh screenshot observationId when the bridge demands it.' };
+      result = { protocolVersion: params?.protocolVersion || '2024-11-05', capabilities: { tools: { listChanged: false } }, serverInfo, instructions: 'DSHA Android bridge. Use dsha_device_status to check bridge. Use dsha_android_screenshot/dsha_android_ui_dump to see screen, dsha_android_tap/swipe/type/key to control, dsha_adb_shell for device shell commands (adb-shell semantics), dsha_android_apps/launch for apps. Coordinate taps require a fresh screenshot observationId when the bridge demands it. Screen task identity is auto-handled. If screenshot returns SCREEN_MODE_OFF, ask user to enable DSHA Settings > Device permissions > Screen > Physical screen (and accessibility).' };
     } else if (method === 'ping') {
       result = {};
     } else if (method === 'tools/list') {
