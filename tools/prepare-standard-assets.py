@@ -79,6 +79,10 @@ def valid_overlay(item, name):
         return not item.issym() or posixpath.normpath(posixpath.join(posixpath.dirname(name), item.linkname)).startswith(prefix)
     if name == 'usr/local/share/dsha/dsh-runtime.version':
         return item.isfile()
+    if name == 'usr/local/share/dsha-opencode':
+        return item.isdir()
+    if name.startswith('usr/local/share/dsha-opencode/'):
+        return item.isfile() and re.fullmatch(r'[A-Za-z0-9._-]+', posixpath.basename(name)) is not None
     if name in ('usr/local/bin/dsh', 'usr/local/bin/tsc', 'usr/local/bin/tsserver'):
         return item.issym() and posixpath.normpath(posixpath.join(posixpath.dirname(name), item.linkname)).startswith(prefix)
     global_prefix = 'usr/local/lib/node_modules/'
