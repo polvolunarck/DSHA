@@ -13,6 +13,7 @@ public final class OpenCodeEntrypoint {
   public static final String HOME = "/usr/local/share/dsha-opencode";
   public static final String BINARY = HOME + "/opencode";
   public static final String PROXY = HOME + "/proxy.cjs";
+  public static final String MCP_SERVER = HOME + "/dsha-mcp.cjs";
   public static final String WORKDIR = "/root";
 
   /** Node + proxy invocation up to (but excluding) {@code --port}. */
@@ -22,6 +23,8 @@ public final class OpenCodeEntrypoint {
         + " --opencode "
         + BINARY
         + " --cwd "
-        + WORKDIR;
+        + WORKDIR
+        + " --mcp-server "
+        + MCP_SERVER;
   }
 }

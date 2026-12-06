@@ -30,6 +30,7 @@ CLAIM_RETIREMENT_PROOF = HOOKS.parent / 'lexical-claim-patch.json'
 OPENCODE_DIR = Path(__file__).resolve().parents[1] / 'tools/opencode-runtime'
 OPENCODE_LOCK = OPENCODE_DIR / 'lock.json'
 OPENCODE_PROXY = OPENCODE_DIR / 'proxy.cjs'
+OPENCODE_MCP = OPENCODE_DIR / 'dsha-mcp.cjs'
 OPENCODE_ARCHIVE_DIR = 'usr/local/share/dsha-opencode'
 CONVERSATION_MATERIALIZED_PATCH = HOOKS.parent / 'conversation-materialized-patch.json'
 CONVERSATION_MATERIALIZED_MODULE = '@deepseek-ai/dsh-client-ui-conversation/lib/client.js'
@@ -84,6 +85,7 @@ def recipe_inputs():
     paths.append(CLAIM_RETIREMENT_PROOF)
     paths.append(OPENCODE_LOCK)
     paths.append(OPENCODE_PROXY)
+    paths.append(OPENCODE_MCP)
     paths.append(CONVERSATION_MATERIALIZED_PATCH)
     paths.append(RC1_SETTINGS_PATCH)
     paths.append(WORKSPACE_DIRECTORY_PATCH)
@@ -854,12 +856,16 @@ def build(source, output, version, opencode=None):
                     links[global_alias] = posixpath.relpath(target, posixpath.dirname(global_alias))
                 links['usr/local/bin/dsh'] = '../lib/node_modules/@deepseek-ai/dsh/lib/bin.js'
                 if opencode_path is not None:
-                    proxy = OPENCODE_PROXY.read_bytes()
-                    item = tarfile.TarInfo(OPENCODE_ARCHIVE_DIR + '/proxy.cjs')
-                    item.size, item.mode = len(proxy), 0o644
-                    archive.addfile(item, io.BytesIO(proxy))
-                    count += 1
-                    size += len(proxy)
+                    for src, name, mode in (
+                        (OPENCODE_PROXY, 'proxy.cjs', 0o644),
+                        (OPENCODE_MCP, 'dsha-mcp.cjs', 0o644),
+                    ):
+                        content = src.read_bytes()
+                        item = tarfile.TarInfo(OPENCODE_ARCHIVE_DIR + '/' + name)
+                        item.size, item.mode = len(content), mode
+                        archive.addfile(item, io.BytesIO(content))
+                        count += 1
+                        size += len(content)
                     item = tarfile.TarInfo(OPENCODE_ARCHIVE_DIR + '/' + engine_lock['member'])
                     item.size, item.mode = engine_lock['binaryBytes'], 0o755
                     with opencode_path.open('rb') as stream:

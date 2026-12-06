@@ -42,6 +42,7 @@ const listenPort = Number(option('--port') || '0');
 if (!Number.isInteger(listenPort) || listenPort < 0 || listenPort > 65535)
   usage('invalid --port');
 const cwd = option('--cwd') || process.env.HOME || '/root';
+const mcpServer = option('--mcp-server') || '';
 
 const password = crypto.randomBytes(32).toString('hex');
 const token = crypto.randomBytes(32).toString('base64url').replace(/=+$/, '').slice(0, 43);
@@ -63,7 +64,38 @@ function redact(line) {
   return line.replace(/[a-f0-9]{32,}/gi, '***');
 }
 
+function ensureDshaMcpConfig() {
+  if (!mcpServer) return;
+  const fs = require('fs');
+  const path = require('path');
+  const configDir = path.join(process.env.HOME || '/root', '.config', 'opencode');
+  const configPath = path.join(configDir, 'opencode.json');
+  let cfg = {};
+  try { cfg = JSON.parse(fs.readFileSync(configPath, 'utf8')); } catch (_) {}
+  if (!cfg || typeof cfg !== 'object' || Array.isArray(cfg)) cfg = {};
+  if (!cfg.mcp || typeof cfg.mcp !== 'object' || Array.isArray(cfg.mcp)) cfg.mcp = {};
+  if (!cfg.mcp.servers || typeof cfg.mcp.servers !== 'object' || Array.isArray(cfg.mcp.servers)) cfg.mcp.servers = {};
+  cfg.mcp.servers['dsha-android'] = {
+    type: 'local',
+    command: [process.execPath, mcpServer],
+    enabled: true,
+    timeout: 10000,
+  };
+  fs.mkdirSync(configDir, { recursive: true });
+  fs.writeFileSync(configPath, JSON.stringify(cfg, null, 2) + '\n');
+  const agentsPath = path.join(configDir, 'AGENTS.md');
+  const marker = '<!-- DSHA_ANDROID_BRIDGE -->';
+  const block = marker + '\n## DSHA Android Bridge\nThis environment is DSHA (Android). For device/Android tasks use the MCP tools from server `dsha-android`:\n- `dsha_device_status` - check bridge/device connectivity\n- `dsha_android_screenshot` - see the physical phone screen (returns image)\n- `dsha_android_ui_dump` - read UI tree/semantic screen state\n- `dsha_android_tap` / `dsha_android_swipe` / `dsha_android_type` / `dsha_android_key` - control the phone screen\n- `dsha_android_apps` / `dsha_android_launch` - list/launch apps\n- `dsha_adb_shell` - run commands on the Android device shell (adb-shell semantics; NOT the container shell). Use this for adb-like device commands.\n- `dsha_bridge_get` - advanced raw /app/* bridge GET\nWhen the user asks to see/look at the screen, use `dsha_android_screenshot` (and/or `dsha_android_ui_dump`). When they ask to run adb/device commands, use `dsha_adb_shell`. Do not say you cannot see the screen without trying these tools first.\n';
+  try {
+    const existing = fs.readFileSync(agentsPath, 'utf8');
+    if (!existing.includes(marker)) fs.writeFileSync(agentsPath, existing.replace(/\s*$/, '\n\n') + block);
+  } catch (_) {
+    fs.writeFileSync(agentsPath, block);
+  }
+}
+
 function startOpenCode() {
+  ensureDshaMcpConfig();
   child = spawn(
     opencode,
     ['serve', '--hostname', '127.0.0.1', '--port', '0'],
