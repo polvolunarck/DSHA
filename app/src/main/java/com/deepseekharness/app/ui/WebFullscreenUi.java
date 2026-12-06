@@ -373,7 +373,6 @@ public final class WebFullscreenUi {
             android.os.Build.VERSION.SDK_INT >= 26
                 ? color
                 : activity.getColor(R.color.terminal_surface));
-    controller.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_DEFAULT);
     // 显示状态栏和导航栏，正文由 insets 避让，避免隐藏系统导航带来的误触/兼容问题。
     controller.show(WindowInsetsCompat.Type.statusBars());
     controller.show(WindowInsetsCompat.Type.navigationBars());
