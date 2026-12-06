@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adb_pairing_service_label">Pareamento sem fio do ADB</string>
+    <string name="accessibility_service_label">Controle de tela do DSHA</string>
+</resources>

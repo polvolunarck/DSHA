@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alpha_static_loader">Carregador estático (proroot)</string>
+    <string name="alpha_no_seccomp">Desativar aceleração seccomp</string>
+</resources>

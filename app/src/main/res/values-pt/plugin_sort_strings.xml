@@ -1,0 +1,7 @@
+<resources>
+    <string name="plugin_sort_title">Ordenar plugins</string>
+    <string name="plugin_sort_az">Nome A–Z</string>
+    <string name="plugin_sort_za">Nome Z–A</string>
+    <string name="plugin_sort_enabled">Ativados primeiro</string>
+    <string name="plugin_sort_updates">Atualizações primeiro</string>
+</resources>

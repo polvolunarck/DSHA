@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="ui134_current">App atual</string>
+  <string name="ui134_code">Código da versão</string>
+  <string name="ui134_edition">Tipo da versão atual</string>
+  <string name="ui134_candidate">Ver versão candidata</string>
+  <string name="ui134_candidate_sub">Notas de atualização, tamanho e forma de instalação</string>
+  <string name="ui134_changelog">Notas desta versão</string>
+  <string name="ui134_changelog_sub" translatable="false">%1$s · build%2$d</string>
+  <string name="ui134_check_ready">Pronto para verificar</string>
+  <string name="ui134_results">Resultados da verificação</string>
+  <string name="ui134_start_records">Registros de inicialização</string>
+  <string name="ui134_recent_startups">Últimas 5 inicializações</string>
+  <string name="ui134_recent_startups_sub">Etapa, erro real e código de saída</string>
+  <string name="ui134_startup_recovery">Recuperação de inicialização</string>
+  <string name="ui134_startup_recovery_sub">Ver problemas e opções de recuperação</string>
+  <string name="ui134_disconnect">Desconectar ADB</string>
+  <string name="ui134_root_hint">Se o celular tiver root, você pode usar o su diretamente, sem pareamento ADB. Autorize o DSHA no gerenciador de root na primeira execução; o nível de bloqueio de comandos pode ser escolhido abaixo. Barreiras nativas como SMS continuam ativas nos três níveis.</string>
+  <string name="ui134_shizuku_hint">Inicie o serviço no gerenciador do Shizuku e volte para autorizar. Após reiniciar o celular, normalmente é preciso iniciar o serviço novamente.</string>
+  <string name="ui134_adb_hint">Android 11+: pareie a depuração sem fio na mesma rede Wi-Fi. Não precisa de root; se a rede mudar, valide ou pareie novamente.</string>
+  <string name="ui134_screen_setup">Configurar controle de tela · 2 etapas</string>
+</resources>

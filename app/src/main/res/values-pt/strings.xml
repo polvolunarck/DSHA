@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_desc">Dois usos: ① ler automaticamente o código de pareamento da “Depuração sem fio” do sistema; ② permitir que o assistente de IA leia a tela, toque, digite, pressione teclas e capture a tela para operar o celular. O DSHA não grava a tela em segundo plano; só lê a tela atual quando o assistente solicita.</string>
+</resources>

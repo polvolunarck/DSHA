@@ -1,0 +1,129 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="ui2_stopped">O DSH não está em execução</string>
+    <string name="ui2_launch_hint">Comece sua próxima tarefa quando quiser.</string>
+    <string name="ui2_start">Iniciar DSHA</string>
+    <string name="ui2_restart">Reiniciar</string>
+    <string name="ui2_stop">Parar</string>
+    <string name="ui2_port">Porta Web atual</string>
+    <string name="ui2_environment">Ambiente de execução</string>
+    <string name="ui2_address">Endereço de acesso</string>
+    <string name="ui2_address_sub">Ver endereços local e da rede local</string>
+    <string name="ui2_logs">Log de inicialização</string>
+
+    <string name="ui2_shortcuts">Atalhos</string>
+    <string name="ui2_settings">Configurações</string>
+    <string name="ui2_settings_hint">Deixe o ambiente de trabalho do seu jeito.</string>
+    <string name="ui2_workspace">Área de trabalho</string>
+    <string name="ui2_experience">Experiência de uso</string>
+
+    <string name="ui2_overlay">Barra flutuante</string>
+    <string name="ui2_overlay_sub">Conteúdo, transparência e tempo de exibição</string>
+    <string name="ui2_support">Suporte</string>
+    <string name="ui2_updates">Atualizações</string>
+    <string name="ui2_diagnostics">Autoverificação e diagnóstico</string>
+    <string name="ui2_diagnostics_sub">Estado de execução, registros de erro e exportação de logs</string>
+    <string name="ui2_about">Sobre o DSHA</string>
+    <string name="ui2_about_sub">Versão, licenças de código aberto e feedback</string>
+
+    <string name="ui2_community">Ecossistema de plugins da comunidade</string>
+    <string name="ui2_community_sub">Descubra plugins da comunidade, veja detalhes e fontes de instalação</string>
+    <string name="ui2_from_link">Instalar por link</string>
+    <string name="ui2_plugin_link">Link do repositório ou download</string>
+    <string name="ui2_installed">Plugins instalados</string>
+    <string name="ui2_import">Importar pacote de plugin</string>
+    <string name="ui2_import_sub">Selecionar um pacote ZIP do dispositivo</string>
+    <string name="ui2_export">Exportar plugins</string>
+    <string name="ui2_export_sub">Salvar uma cópia dos plugins instalados</string>
+    <string name="ui2_local_plugins">Plugins locais</string>
+
+    <string name="ui2_welcome_title0">Seu ambiente de IA,\nno seu celular.</string>
+    <string name="ui2_welcome_lead0">Escreva código, trabalhe com arquivos e use ferramentas.\nLeve um ambiente de trabalho completo com você.</string>
+    <string name="ui2_offline_badge">Instalação offline  ·  Sem ROOT  ·  %1$s</string>
+    <string name="ui2_welcome_title1">De uma ideia\nà execução.</string>
+    <string name="ui2_welcome_lead1">Conversa, arquivos e ferramentas no mesmo espaço de trabalho.</string>
+    <string name="ui2_w1_0">Conversas e tarefas</string>
+    <string name="ui2_ws1_0">Faça o modelo entender o problema e concluir o trabalho com você.</string>
+    <string name="ui2_w1_1">Terminal completo</string>
+    <string name="ui2_ws1_1">Mantenha os comandos Ubuntu e várias sessões que você já conhece.</string>
+    <string name="ui2_w1_2">Plugins e recursos do dispositivo</string>
+    <string name="ui2_ws1_2">Instale plugins conforme precisar e conecte recursos do celular.</string>
+    <string name="ui2_welcome_title2">Permissões sob seu controle,\ndados fáceis de encontrar.</string>
+    <string name="ui2_welcome_lead2">Você não precisa conceder permissões de controle do dispositivo para começar.</string>
+    <string name="ui2_w2_0">Conversas e arquivos</string>
+    <string name="ui2_ws2_0">Ficam salvos neste aparelho e podem ser exportados manualmente.</string>
+    <string name="ui2_w2_1">Modelos e credenciais</string>
+    <string name="ui2_ws2_1">Modelos e chaves de API são configurados na Web UI; credenciais locais existentes são preservadas.</string>
+    <string name="ui2_w2_2">Operação do dispositivo</string>
+    <string name="ui2_ws2_2">Root, Shizuku, ADB e SMS exigem autorização separada.</string>
+    <string name="ui2_online_notice">Ao usar modelos online, as mensagens e os anexos que você escolher serão enviados ao serviço de modelo configurado.</string>
+    <string name="ui2_meet">Conhecer o DSHA</string>
+    <string name="ui2_skip">Pular introdução</string>
+    <string name="ui2_updates_sub">Atualizações estáveis e prévias</string>
+    <string name="ui2_install_environment">Instalação e ambiente</string>
+    <string name="ui2_runtime_config">Configuração de execução</string>
+    <string name="ui2_resolve">Resolver instalação</string>
+    <string name="ui2_data_title">Dados e backup</string>
+    <string name="ui2_data_sub">Exportar, restaurar e compartilhar arquivos.</string>
+    <string name="ui2_data_ops">Backup e restauração</string>
+
+    <string name="ui2_maintenance">Manutenção e recuperação</string>
+    <string name="ui2_component1">Ambiente Ubuntu</string>
+    <string name="ui2_component_hint">Ver resultado da verificação e opções de reparo</string>
+    <string name="ui2_component2">Ferramentas básicas offline</string>
+    <string name="ui2_component3">Node.js 24</string>
+    <string name="ui2_component4">pnpm</string>
+    <string name="ui2_component5">DeepSeek Harness</string>
+    <string name="ui2_component6">Inicialização e verificação do ambiente</string>
+    <string name="ui2_environment_page">Instalação e ambiente</string>
+    <string name="ui2_environment_sub">Verifique o estado por componente e repare apenas o necessário.</string>
+    <string name="ui2_environment_state">Estado do ambiente</string>
+    <string name="ui2_base">Ambiente base Ubuntu</string>
+    <string name="ui2_managed">Runtime gerenciado</string>
+    <string name="ui2_app_version">Versão do app</string>
+    <string name="ui2_six_steps">Seis etapas de instalação</string>
+    <string name="ui2_check_all">Verificar todos os componentes</string>
+    <string name="ui2_managed_update">Atualizar runtime gerenciado</string>
+    <string name="ui2_managed_sub">Atualiza apenas componentes incluídos no pacote, mantendo seus dados</string>
+    <string name="ui2_repair_parts">Reparar componentes conforme necessário</string>
+    <string name="ui2_repair_parts_sub">Verifica partes ausentes e mantém o que já funciona</string>
+    <string name="ui2_environment_recovery">Reparo e recuperação do ambiente</string>
+    <string name="ui2_environment_recovery_sub">Ver dependências de inicialização e manutenção interrompida</string>
+    <string name="ui2_installation_log">Log de verificação e instalação</string>
+    <string name="ui2_config_sub">Porta e modo de execução entram em vigor na próxima inicialização</string>
+    <string name="ui2_network_runtime">Execução e rede</string>
+    <string name="ui2_port_preferred">Porta Web preferida</string>
+    <string name="ui2_port_hint">Se a porta estiver ocupada, outra porta disponível será usada automaticamente</string>
+    <string name="ui2_dns">Política de resolução DNS</string>
+    <string name="ui2_display">Exibição e inicialização</string>
+    <string name="ui2_floating">Barra flutuante</string>
+    <string name="ui2_floating_settings">Aparência e comportamento da barra flutuante</string>
+    <string name="ui2_floating_settings_sub">Edite estilo, conteúdo e prévia separadamente</string>
+    <string name="ui2_runtime_compat">Opções de compatibilidade de runtime</string>
+    <string name="ui2_device_grants">Autorizações de recursos do dispositivo</string>
+    <string name="ui2_grants_sub">Ative conforme necessário. Conversa comum e terminal não dependem de autorização de controle do dispositivo.</string>
+    <string name="ui2_device_channels">Canais de execução no dispositivo</string>
+    <string name="ui2_system_permissions">Permissões do sistema</string>
+    <string name="ui2_sensitive">Recursos sensíveis independentes</string>
+
+    <string name="ui2_updates_intro">Veja informações de versão do app e dos componentes de execução.</string>
+
+    <string name="ui2_update_channel">Canal de atualização</string>
+    <string name="ui2_management">Gerenciamento</string>
+    <string name="ui2_rollback">Retorno do runtime compatível</string>
+    <string name="ui2_rollback_sub">Troca somente após teste isolado</string>
+    <string name="ui2_diagnostics_intro">Verifique componentes, armazenamento e serviços e gere um relatório anonimizado.</string>
+
+    <string name="ui2_error_logs">Logs de erro</string>
+    <string name="ui2_troubleshooting">Diagnóstico e reparo</string>
+    <string name="ui2_reproduction">Adicionar etapas de reprodução</string>
+    <string name="ui2_adb">Pareamento sem fio ADB</string>
+    <string name="ui2_adb_intro">Obtenha o código de pareamento na depuração sem fio do sistema</string>
+    <string name="ui2_connection">Estado da conexão</string>
+
+    <string name="ui2_backup_restore">Backup e restauração</string>
+    <string name="ui2_backup_restore_sub">Exportar, importar e backup automático</string>
+    <string name="ui2_storage_files">Armazenamento e arquivos</string>
+    <string name="ui2_storage_files_sub">Uso de espaço, limpeza de cache e compartilhamento de arquivos</string>
+    <string name="ui2_recovery_tools">Reparo do ambiente e resgate de dados</string>
+</resources>

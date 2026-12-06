@@ -1,0 +1,23 @@
+<resources>
+    <string name="ui_lan_unencrypted">O tráfego da rede local não é criptografado; use apenas em redes e dispositivos confiáveis</string>
+    <string name="ui_brand_dsh" translatable="false">DSH</string>
+    <string name="ui_brand_github" translatable="false">GitHub</string>
+    <string name="ui_brand_shizuku" translatable="false">Shizuku</string>
+    <string name="ui_terminal_pty" translatable="false">PTY</string>
+    <string name="ui_terminal_ubuntu_pty" translatable="false">Ubuntu · PTY</string>
+    <string name="ui_terminal_prompt" translatable="false">#&#160;</string>
+    <string name="ui_font_smaller" translatable="false">A−</string>
+    <string name="ui_font_larger" translatable="false">A+</string>
+    <string name="ui_status_dot" translatable="false">●</string>
+    <string name="ui_status_unavailable" translatable="false">—</string>
+    <string name="ui_welcome_counter" translatable="false">%1$d / %2$d</string>
+    <string name="ui_welcome_initial_counter" translatable="false">1 / 7</string>
+    <string name="ui_language_title">Idioma / Language</string>
+    <string name="ui_adb_host_label">Endereço do dispositivo (deixe vazio para descobrir automaticamente)</string>
+    <string name="ui_adb_port_label">Porta de pareamento (deixe vazio para descobrir automaticamente)</string>
+    <string name="ui_adb_code_label">Código de pareamento (6 dígitos)</string>
+    <plurals name="plugin_count">
+        <item quantity="one">%d plugin</item>
+        <item quantity="other">%d plugins</item>
+    </plurals>
+</resources>

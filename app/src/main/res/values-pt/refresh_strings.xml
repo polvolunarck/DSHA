@@ -1,0 +1,7 @@
+<resources>
+    <string name="device_open_access">Gerenciar acesso a arquivos</string>
+    <string name="about_tagline">Inicializador DSHA para Android</string>
+    <string name="about_community">Grupo da comunidade no QQ</string>
+    <string name="about_close_button">Fechar</string>
+    <string name="device_checking">Lendo estado das autorizações…</string>
+</resources>

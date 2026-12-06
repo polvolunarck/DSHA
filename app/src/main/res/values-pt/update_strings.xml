@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upd_recheck">Verificar novamente</string>
+    <string name="upd_tab_candidate">Versão candidata</string>
+    <string name="upd_tab_current">Versão atual</string>
+    <string name="upd_full_notes">Ver registro completo</string>
+    <string name="upd_copy_version">Copiar informações da versão</string>
+    <string name="upd_browser_sub">Ver todas as versões e pacotes</string>
+    <string name="upd_pane_empty">Quando uma versão candidata for encontrada, as notas de atualização, o tamanho e a forma de instalação aparecerão aqui.</string>
+</resources>

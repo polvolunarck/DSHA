@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="picture_in_picture_title">Configurações de PiP do sistema</string>
+    <string name="picture_in_picture_enable">Ativar picture-in-picture da conversa</string>
+    <string name="picture_in_picture_opted_out">Desativado; nenhuma janela pequena por padrão. Ative a opção acima para entrar em PiP ao ir para a tela inicial.</string>
+    <string name="picture_in_picture_allowed">Permitido pelo sistema; a conversa fica em uma janela pequena ao trocar de app ou ir para a tela inicial.</string>
+    <string name="picture_in_picture_disabled">Desativado pelo sistema; nenhuma janela pequena ao ir para segundo plano. Toque para alterar.</string>
+    <string name="picture_in_picture_landscape">Mudar para paisagem</string>
+    <string name="picture_in_picture_portrait">Mudar para retrato</string>
+    <string name="picture_in_picture_unsupported">Este dispositivo não suporta picture-in-picture do sistema (requer Android 8.0+ e suporte do dispositivo).</string>
+    <string name="picture_in_picture_settings_unavailable">Não foi possível abrir as configurações de PiP do sistema.</string>
+</resources>

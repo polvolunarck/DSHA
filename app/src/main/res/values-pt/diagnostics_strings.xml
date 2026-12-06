@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diag248_status">Status</string>
+    <string name="diag248_feedback">Feedback</string>
+    <string name="diag248_tools">Ferramentas</string>
+    <string name="diag248_idle_title">Não verificado</string>
+    <string name="diag248_idle_sub">Verificar componentes e ambiente</string>
+    <string name="diag248_empty">Ainda sem resultados; a verificação apenas lê o estado local</string>
+    <string name="diag248_copy">Copiar relatório de diagnóstico</string>
+    <string name="diag248_copy_sub">Texto anonimizado, pronto para colar no feedback</string>
+    <string name="diag248_start">Iniciar verificação</string>
+    <string name="diag248_export">Exportar pacote de falhas</string>
+    <string name="diag248_plugins">Gerenciar plugins</string>
+    <string name="diag248_export_sub">Pacote de logs estruturado</string>
+    <string name="diag248_repair_sub">Reinstalar certificados e componentes de execução</string>
+    <string name="diag248_plugins_sub">Investigar problemas de inicialização causados por plugins</string>
+</resources>
