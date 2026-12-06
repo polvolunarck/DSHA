@@ -111,6 +111,7 @@ public final class WebProcSel {
     if (!isNode(argv[0]) || argv.length < 3) return false;
     int entry = argv[1].equals("--expose-internals") ? 2 : 1;
     if (entry + 1 >= argv.length) return false;
+    if (isOpenCodeProxy(argv[entry])) return opencodeArguments(argv, entry + 1);
     return (argv[entry].endsWith("/node_modules/@deepseek-ai/dsh-app-boot/lib/bin.js")
             || argv[entry].endsWith("/node_modules/@deepseek-ai/dsh-cli/lib/bin.js"))
         && webArguments(argv, entry + 1);
@@ -129,7 +130,8 @@ public final class WebProcSel {
         && (command.contains("exec dsh web --no-open --host 127.0.0.1 --port ")
             || command.contains("exec dsh --profile 'dsha-recovery-")
             || command.contains(DshEntrypoint.exec() + " web --no-open --host 127.0.0.1 --port ")
-            || command.contains(DshEntrypoint.exec() + " --profile 'dsha-recovery-"));
+            || command.contains(DshEntrypoint.exec() + " --profile 'dsha-recovery-")
+            || command.contains("exec " + OpenCodeEntrypoint.exec() + " --port "));
   }
 
   private static boolean isProrootManagedWebShell(String[] argv) {
@@ -155,6 +157,7 @@ public final class WebProcSel {
     int entry = 7;
     if (argv[entry].equals("--expose-internals")) entry++;
     if (entry + 1 >= argv.length) return false;
+    if (isOpenCodeProxy(argv[entry])) return opencodeArguments(argv, entry + 1);
     return (argv[entry].equals("/usr/local/bin/dsh")
             || argv[entry].equals("/usr/local/lib/node_modules/@deepseek-ai/dsh/lib/bin.js"))
         && webArguments(argv, entry + 1);
@@ -225,6 +228,20 @@ public final class WebProcSel {
     return name.equals("node") || name.equals("nodejs");
   }
 
+  /** The signed DSHA bridge that fronts the pinned OpenCode server. */
+  private static boolean isOpenCodeProxy(String path) {
+    return path != null
+        && (path.equals(OpenCodeEntrypoint.PROXY)
+            || path.endsWith("/dsha-opencode/proxy.cjs"));
+  }
+
+  private static boolean opencodeArguments(String[] args, int index) {
+    return index + 1 < args.length
+        && args[index].equals("--opencode")
+        && (args[index + 1].equals(OpenCodeEntrypoint.BINARY)
+            || args[index + 1].endsWith("/dsha-opencode/opencode"));
+  }
+
   private static boolean isManagedNode(String path) {
     return path.endsWith("/usr/local/bin/node") || path.endsWith("/usr/local/bin/nodejs");
   }
@@ -240,6 +257,7 @@ public final class WebProcSel {
     if (args.length < 3 || !isNode(args[0])) return false;
     int entry = args[1].equals("--expose-internals") ? 2 : 1;
     if (entry + 1 >= args.length) return false;
+    if (isOpenCodeProxy(args[entry])) return opencodeArguments(args, entry + 1);
     return (args[entry].equals("/usr/local/bin/dsh")
             || args[entry].endsWith("/node_modules/@deepseek-ai/dsh/lib/bin.js"))
         && webArguments(args, entry + 1);

@@ -115,12 +115,15 @@
     // 旧 WebView 的完成时注入可能错过整个 boot，不能以“曾看过 boot”为前提；
     // 使用真实布局的 shell 槽位，避免把任意非空 root 或 HTTP/插件就绪当作页面就绪。
     var mountedShell = root && root.querySelector('[data-shell-overlay]') && root.querySelector('[data-shell-bottom]');
-    if (!boot && (document.querySelector('[data-composer-input]') || mountedShell || (seenBoot && root && root.children.length))) {
+    var genericMounted = !boot && !seenBoot && root && root.children.length > 0
+      && document.readyState === 'complete';
+    if (!boot && (document.querySelector('[data-composer-input]') || mountedShell || (seenBoot && root && root.children.length) || genericMounted)) {
       ready = true; report('ready', '', uiText('ready')); observer.disconnect();
     }
   }
   var observer = new MutationObserver(inspect);
   observer.observe(document, {childList:true, subtree:true, characterData:true});
+  window.addEventListener('load', function () { setTimeout(inspect, 800); }, {once:true});
   // Old WebView has no document-start hook: inspect a failure/ready screen
   // that already exists when the fallback observer is injected.
   inspect();

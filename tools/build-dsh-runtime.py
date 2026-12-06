@@ -27,6 +27,10 @@ DEEPSEEK_MESSAGES_MODULE = '@deepseek-ai/dsh-llm-deepseek/lib/index.js'
 # The historical filename remains a declared source input. It now records why
 # the old splitText/TOKEN_STYLE transform must not enter the 0.2.1 archive.
 CLAIM_RETIREMENT_PROOF = HOOKS.parent / 'lexical-claim-patch.json'
+OPENCODE_DIR = Path(__file__).resolve().parents[1] / 'tools/opencode-runtime'
+OPENCODE_LOCK = OPENCODE_DIR / 'lock.json'
+OPENCODE_PROXY = OPENCODE_DIR / 'proxy.cjs'
+OPENCODE_ARCHIVE_DIR = 'usr/local/share/dsha-opencode'
 CONVERSATION_MATERIALIZED_PATCH = HOOKS.parent / 'conversation-materialized-patch.json'
 CONVERSATION_MATERIALIZED_MODULE = '@deepseek-ai/dsh-client-ui-conversation/lib/client.js'
 RC1_SETTINGS_PATCH = HOOKS.parent / 'rc1-settings-migration-patch.json'
@@ -78,6 +82,8 @@ def recipe_inputs():
     paths.append(COMBO_PATCH)
     paths.append(DEEPSEEK_MESSAGES_PATCH)
     paths.append(CLAIM_RETIREMENT_PROOF)
+    paths.append(OPENCODE_LOCK)
+    paths.append(OPENCODE_PROXY)
     paths.append(CONVERSATION_MATERIALIZED_PATCH)
     paths.append(RC1_SETTINGS_PATCH)
     paths.append(WORKSPACE_DIRECTORY_PATCH)
@@ -686,8 +692,46 @@ def archive_path_key(path, source):
     return tuple(part.lower() for part in parts), parts
 
 
-def build(source, output, version):
+def _sha256(path):
+    digest = hashlib.sha256()
+    with path.open('rb') as stream:
+        for chunk in iter(lambda: stream.read(1048576), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def opencode_lock():
+    lock = json.loads(OPENCODE_LOCK.read_text(encoding='utf-8'))
+    if (lock.get('schema') != 1 or lock.get('engine') != 'opencode'
+            or not isinstance(lock.get('version'), str)
+            or not isinstance(lock.get('url'), str)
+            or not lock['url'].startswith('https://')
+            or lock.get('member') != 'opencode'
+            or type(lock.get('archiveBytes')) is not int or lock['archiveBytes'] <= 0
+            or type(lock.get('binaryBytes')) is not int or lock['binaryBytes'] <= 0):
+        raise ValueError('OPENCODE_LOCK_INVALID')
+    for name in ('archiveSha256', 'binarySha256'):
+        value = lock.get(name)
+        if not isinstance(value, str) or not re.fullmatch(r'[a-f0-9]{64}', value):
+            raise ValueError('OPENCODE_LOCK_INVALID')
+    return lock
+
+
+def build(source, output, version, opencode=None):
     initial_inputs = recipe_inputs()
+    engine_lock = None
+    opencode_path = None
+    if opencode is not None:
+        engine_lock = opencode_lock()
+        opencode_path = Path(opencode).resolve(strict=True)
+        if not opencode_path.is_file() or opencode_path.stat().st_size != engine_lock['binaryBytes']:
+            raise ValueError('OpenCode 二进制大小与锁不一致')
+        with opencode_path.open('rb') as stream:
+            header = stream.read(20)
+        if header[:4] != b'\x7fELF' or len(header) < 20 or int.from_bytes(header[18:20], 'little') != 183:
+            raise ValueError('OpenCode 二进制不是 Linux arm64 ELF')
+        if _sha256(opencode_path) != engine_lock['binarySha256']:
+            raise ValueError('OpenCode 二进制摘要与锁不一致')
     stable_chains, _ = load_chains(HOOKS.parent, version)
     seen_stable = set()
     source = source.resolve(strict=True)
@@ -809,6 +853,20 @@ def build(source, output, version):
                     links[nested_alias] = posixpath.relpath(target, posixpath.dirname(nested_alias))
                     links[global_alias] = posixpath.relpath(target, posixpath.dirname(global_alias))
                 links['usr/local/bin/dsh'] = '../lib/node_modules/@deepseek-ai/dsh/lib/bin.js'
+                if opencode_path is not None:
+                    proxy = OPENCODE_PROXY.read_bytes()
+                    item = tarfile.TarInfo(OPENCODE_ARCHIVE_DIR + '/proxy.cjs')
+                    item.size, item.mode = len(proxy), 0o644
+                    archive.addfile(item, io.BytesIO(proxy))
+                    count += 1
+                    size += len(proxy)
+                    item = tarfile.TarInfo(OPENCODE_ARCHIVE_DIR + '/' + engine_lock['member'])
+                    item.size, item.mode = engine_lock['binaryBytes'], 0o755
+                    with opencode_path.open('rb') as stream:
+                        archive.addfile(item, stream)
+                    count += 1
+                    size += engine_lock['binaryBytes']
+                    binaries.append(OPENCODE_ARCHIVE_DIR + '/' + engine_lock['member'])
                 for name, target in sorted(links.items()):
                     item = tarfile.TarInfo(name)
                     item.type = tarfile.SYMTYPE

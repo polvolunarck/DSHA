@@ -1,7 +1,7 @@
 {
   "version": "0.2.2-rc.1",
   "inputs": {
-    "tools/build-dsh-runtime.py": "cd0e082b8e16fff56e043e6774f4ffd714a2a65719993a254be86cc9f357eb87",
+    "tools/build-dsh-runtime.py": "00158d41e4b9d4d5f64193e551da47fa8d6f6c24efc90da689cfe7a83c88b01c",
     "tools/source_text.py": "fbe5428810615989be55f00b944c2cd98a03c087992630ecb9fff03e91edc23c",
     "tools/dsh-runtime/package.json": "79a621a17e46cbf06e517a57af7672ec21e899bd25a83bc0340207fa84b0aefa",
     "tools/dsh-runtime/package-lock.json": "f327e64ffe7cdd3d67ef180ad940f86fe754f76367453433af1dac7afa3c9e76",
@@ -22,6 +22,8 @@
     "app/src/main/assets/client-combo-patch.json": "6b11f9310e23a9c6cfe4c96e3b9bac1b68b1078607469d0276b21b0349b0930c",
     "app/src/main/assets/deepseek-messages-compat-patch.json": "25bc03531aea40f3bfff178a9265b54a965500406f805ff234dfb1e43814aadb",
     "app/src/main/assets/lexical-claim-patch.json": "9d7ebea3f4021effd049616bfd3e473c45e076d41a4462653fd7a48e57693a94",
+    "tools/opencode-runtime/lock.json": "451a0b8229ba6dec9424e5422c1d0530394fcc299b0b699f8598ac8e0472756b",
+    "tools/opencode-runtime/proxy.cjs": "5ea946f95b5fd5a8b99a1caf2de0c634c5e06495db9b5f6c40bf2646eac9af06",
     "app/src/main/assets/conversation-materialized-patch.json": "dadf077b07108a2adf91a006304f901130c1191d2a1fbdb88647cbba89c1a24b",
     "app/src/main/assets/rc1-settings-migration-patch.json": "fa61c6ba8eef2dcac70a59a3d4c6adf341a37f0a2764c51f987d18faf474e3c1",
     "app/src/main/assets/workspace-directory-policy-patch.json": "3f21216c07373feaab0eb61456dd0ff5a2c9ab0be46ae4f0710a791790c3b538",
@@ -93,5 +95,5 @@
     "tools/runtime_stable_patches.py": "a3f8a612f433cc024e6495bb180bbff8d7206482019c5710065f3c4cdc175873",
     "tools/runtime_input_contract.py": "1924d38cc7c6e7a26cbaeee1cab66d36f983a82588a7408b2acb17b25eebe3aa"
   },
-  "archive_sha256": "c1bd68330a10776f304a92a19d8f82c184c1abf523275a9e28dbb2c2e764e4fe"
+  "archive_sha256": "ad587ce11a27a000202d7d1cc81289e752299d4ce81962b8d784fadced7c54b2"
 }

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "engine": "opencode",
+  "version": "2.2.7",
+  "url": "https://github.com/anomalyco/opencode/releases/download/v2.2.7/opencode-linux-arm64.tar.gz",
+  "archiveSha256": "c1682057f0815cb2abdd6e00305f1146ebaf1c167f0335cdb74ddc80008120e7",
+  "archiveBytes": 120326654,
+  "member": "opencode",
+  "binarySha256": "c577783eacf7d1e66661fc7fd904b7646761497b687ff8f8f82ebe4f2f3ea425",
+  "binaryBytes": 253873144
+}

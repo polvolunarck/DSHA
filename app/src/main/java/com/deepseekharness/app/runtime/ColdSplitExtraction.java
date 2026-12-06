@@ -293,6 +293,8 @@ final class ColdSplitExtraction {
           && !members.names(path).isEmpty()) return;
     }
     if (path.equals(VERSION) && node.type.equals("FILE")) return;
+    if (path.equals(SHARE + "/dsha-opencode") && node.type.equals("DIRECTORY")) return;
+    if (path.startsWith(SHARE + "/dsha-opencode/") && node.type.equals("FILE")) return;
     if (Set.of(BIN + "/dsh", BIN + "/tsc", BIN + "/tsserver").contains(path)
         && node.type.equals("LINK")
         && resolved(path, fs.readLink(fs.child(root, path))).startsWith(DSH + "/")) return;

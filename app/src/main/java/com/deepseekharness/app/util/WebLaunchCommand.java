@@ -18,8 +18,6 @@ public final class WebLaunchCommand {
         + (confirmShell ? "1" : "0")
         + " && "
         + "export BROWSER=true && "
-        + "export DSHA_PRELOAD_PREVIOUS=\"${NODE_OPTIONS-}\" && "
-        + "export NODE_OPTIONS=\"--import=/root/.dsh/startup-observer.cjs ${NODE_OPTIONS-}\" && "
         + "export DSHA_UI_LANGUAGE="
         + ShellQuote.arg(language)
         + " && "
@@ -36,10 +34,10 @@ public final class WebLaunchCommand {
         + "[ ! -e "
         + WebProcSel.STOP_SENTINEL
         + " ] || exit 0; "
-        + DshEntrypoint.exec()
-        + " "
-        + ("web".equals(profile) ? "web" : "--profile " + ShellQuote.arg(profile))
-        + " --no-open --host 127.0.0.1 --port "
+        + "unset NODE_OPTIONS DSHA_PRELOAD_PREVIOUS; "
+        + "exec "
+        + OpenCodeEntrypoint.exec()
+        + " --port "
         + listenPort;
   }
 }
