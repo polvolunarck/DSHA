@@ -246,7 +246,7 @@ jobs:
       - name: Build signed production APK
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleStandardRelease -Pdsha.identity=upstream --no-daemon --max-workers=2
+          ./gradlew :app:assembleStandardRelease -Pdsha.identity=upstream -Pdsha.forkCoexist=false --no-daemon --max-workers=2
 
       - name: Verify production APK identity and signing certificate
         run: |

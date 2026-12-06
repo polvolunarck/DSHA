@@ -47,7 +47,11 @@ def debugPackage = project.findProperty('dsha.debugPackage') == 'true' || System
 def devPackage = project.findProperty('dsha.devPackage') == 'true' || System.getenv('DSHA_DEV_PACKAGE') == '1'
 if ((sunsetTest ? 1 : 0) + (debugPackage ? 1 : 0) + (devPackage ? 1 : 0) > 1)
     throw new GradleException('TEST_PACKAGE_VARIANT_CONFLICT: .test / .debug / .dev 只能选一个')
-def testVariantLabel = debugPackage ? 'Debug' : devPackage ? 'Dev' : sunsetTest ? 'Test' : ''
+// Fork 共存：默认给普通构建追加 .fork 后缀，避免安装时覆盖/要求卸载已安装的旧 DSHA。
+// 官方发布 CI 需显式传 -Pdsha.forkCoexist=false（并保持发布身份/证书校验不变）。
+def forkCoexist = (project.findProperty('dsha.forkCoexist') ?: (System.getenv('DSHA_FORK_COEXIST') ?: 'true')).toString() == 'true'
+        && !sunsetTest && !debugPackage && !devPackage
+def testVariantLabel = debugPackage ? 'Debug' : devPackage ? 'Dev' : sunsetTest ? 'Test' : forkCoexist ? 'Fork' : ''
 // 发布身份：-Pdsha.identity=mod|upstream，默认 upstream（dsh.android.client / 历史 E7E3 证书，官方发行身份）。
 // mod 是 io.github.sunsetrne.dsha / Mod 证书，保留用于历史包与共存安装验证，不再作为默认身份。
 // 两套身份的包名、显示名、测试后缀、默认 key alias 与核对证书都从 ci/release-identity.<name>.json 读取；
@@ -117,6 +121,10 @@ android {
                 // 开发环境测试包：mod = .dev，upstream = .SunsetDev（见身份文件 devSuffix）。
                 applicationIdSuffix releaseIdentity.devSuffix
                 versionNameSuffix '-SunsetDev'
+            } else if (forkCoexist) {
+                // 默认共存包：不覆盖官方/旧版 DSHA，避免安装时提示卸载旧应用。
+                applicationIdSuffix '.fork'
+                versionNameSuffix '-fork'
             }
         }
     }

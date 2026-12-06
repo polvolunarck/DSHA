@@ -167,7 +167,7 @@ jobs:
           chmod +x gradlew
           python3 tools/release-identity.py --check --identity "$RELEASE_IDENTITY" >/dev/null
           ./gradlew :app:assembleStandardRelease -Pdsha.unsignedPackage=true \
-            "-Pdsha.identity=$RELEASE_IDENTITY" --no-daemon --max-workers=2
+            "-Pdsha.identity=$RELEASE_IDENTITY" -Pdsha.forkCoexist=false --no-daemon --max-workers=2
       - name: Verify unsigned production identity
         id: verify
         run: |
